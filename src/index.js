@@ -99,6 +99,8 @@ function registerTools(server) {
   server.registerTool(
     "ping",
     {
+      title: "Check account connection",
+      annotations: { readOnlyHint: true },
       description:
         "Verify the configured Alai credentials and return account identity details. Use this first when you need to confirm authentication before creating or exporting presentations.",
       inputSchema: {},
@@ -115,6 +117,8 @@ function registerTools(server) {
   server.registerTool(
     "generate_presentation",
     {
+      title: "Generate presentation",
+      annotations: { readOnlyHint: false, destructiveHint: false },
       description:
         "Create a new presentation from raw text or markdown. Use this to turn notes, outlines, meeting summaries, or draft content into an Alai deck before polling get_generation_status.",
       inputSchema: {
@@ -163,6 +167,8 @@ function registerTools(server) {
   server.registerTool(
     "get_generation_status",
     {
+      title: "Get generation status",
+      annotations: { readOnlyHint: true },
       description:
         "Check the status of an asynchronous presentation generation job. Use this after generate_presentation until the status reaches completed or failed.",
       inputSchema: {
@@ -184,6 +190,8 @@ function registerTools(server) {
   server.registerTool(
     "get_themes",
     {
+      title: "List themes",
+      annotations: { readOnlyHint: true },
       description:
         "List themes available to the authenticated account. Call this before generate_presentation when you need valid theme_id values.",
       inputSchema: {},
@@ -200,6 +208,8 @@ function registerTools(server) {
   server.registerTool(
     "get_vibes",
     {
+      title: "List visual styles",
+      annotations: { readOnlyHint: true },
       description:
         "List available vibe identifiers that control the visual style of generated decks. Use this before setting vibe_id on generate_presentation or create_slide.",
       inputSchema: {},
@@ -216,6 +226,8 @@ function registerTools(server) {
   server.registerTool(
     "get_presentations",
     {
+      title: "List presentations",
+      annotations: { readOnlyHint: true },
       description:
         "List presentations owned by the authenticated user. Use this when you need to pick an existing presentation_id before editing, exporting, or deleting.",
       inputSchema: {},
@@ -232,6 +244,8 @@ function registerTools(server) {
   server.registerTool(
     "create_slide",
     {
+      title: "Create slide",
+      annotations: { readOnlyHint: false, destructiveHint: false },
       description:
         "Add a new slide to an existing presentation. Use this for targeted edits after a deck already exists, including classic content slides or more creative visually led slides.",
       inputSchema: {
@@ -273,6 +287,8 @@ function registerTools(server) {
   server.registerTool(
     "delete_slide",
     {
+      title: "Delete slide",
+      annotations: { readOnlyHint: false, destructiveHint: true },
       description:
         "Remove a slide from a presentation permanently. Use this only when you know the exact slide identifier to delete.",
       inputSchema: {
@@ -298,6 +314,8 @@ function registerTools(server) {
   server.registerTool(
     "export_presentation",
     {
+      title: "Export presentation",
+      annotations: { readOnlyHint: false, destructiveHint: false },
       description:
         "Export a finished presentation to PDF, PowerPoint, or a shareable link. Use this after generation or editing when you need a deliverable artifact.",
       inputSchema: {
@@ -323,6 +341,8 @@ function registerTools(server) {
   server.registerTool(
     "generate_transcripts",
     {
+      title: "Generate speaker notes",
+      annotations: { readOnlyHint: false, destructiveHint: false },
       description:
         "Generate speaker notes or transcripts for slides in an existing presentation. Use this when the deck visuals are ready and you need talking points for delivery.",
       inputSchema: {
@@ -348,6 +368,8 @@ function registerTools(server) {
   server.registerTool(
     "delete_presentation",
     {
+      title: "Delete presentation",
+      annotations: { readOnlyHint: false, destructiveHint: true },
       description:
         "Delete a presentation permanently. Use this destructive action only when the caller explicitly intends to remove the deck.",
       inputSchema: {
